@@ -159,8 +159,8 @@ export default function HomePage() {
                 2. Tổng hợp Ngữ pháp gốc
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {totalGrammar} chuyên đề trọng tâm: To Be, Hiện tại đơn, Hiện tại tiếp
-                diễn, Quá khứ đơn và Giới từ In/On/At kèm lỗi hay gặp.
+                {totalGrammar} chuyên đề trọng tâm từ A1 đến A2: To Be, Đại từ, Mạo từ,
+                các thì cơ bản, Wh- Questions, Can/Should/Must, Giới từ và So sánh.
               </p>
             </div>
             <span className="mt-5 inline-flex items-center text-sm font-semibold text-indigo-600">
