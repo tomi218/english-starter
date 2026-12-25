@@ -1,11 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { GRAMMAR_LESSONS } from "@/data/grammar";
+import { useEffect, useMemo, useState } from "react";
+import { CefrLevel, GRAMMAR_LESSONS } from "@/data/grammar";
 import { speakEnglish } from "@/lib/speech";
 import { getDoneGrammarIds, toggleDoneGrammarId } from "@/lib/storage";
 
+const LEVELS: { id: "all" | CefrLevel; label: string }[] = [
+  { id: "all", label: "Tất cả (20 bài)" },
+  { id: "A0", label: "A0 • Mất gốc (2)" },
+  { id: "A1", label: "A1 • Cơ bản (8)" },
+  { id: "A2", label: "A2 • Sơ trung cấp (5)" },
+  { id: "B1", label: "B1 • Trung cấp (5)" },
+];
+
 export default function GrammarPage() {
+  const [levelFilter, setLevelFilter] = useState<"all" | CefrLevel>("all");
   const [selectedId, setSelectedId] = useState(GRAMMAR_LESSONS[0].id);
   const [doneIds, setDoneIds] = useState<string[]>([]);
 
@@ -13,8 +22,13 @@ export default function GrammarPage() {
     setDoneIds(getDoneGrammarIds());
   }, []);
 
+  const filteredLessons = useMemo(() => {
+    if (levelFilter === "all") return GRAMMAR_LESSONS;
+    return GRAMMAR_LESSONS.filter((l) => l.level === levelFilter);
+  }, [levelFilter]);
+
   const activeLesson =
-    GRAMMAR_LESSONS.find((l) => l.id === selectedId) ?? GRAMMAR_LESSONS[0];
+    filteredLessons.find((l) => l.id === selectedId) ?? filteredLessons[0];
 
   const isDone = doneIds.includes(activeLesson.id);
 
@@ -26,17 +40,42 @@ export default function GrammarPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-          Tổng hợp Ngữ pháp Cơ bản (A1 – A2)
+          Lộ trình Ngữ pháp chuẩn (A0 → B1)
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Chọn từng chuyên đề bên dưới để học công thức, nghe ví dụ mẫu và tránh lỗi hay sai.
+          20 chuyên đề sắp xếp theo đúng thứ tự từ mất gốc đến giao tiếp & viết câu phức thành thạo.
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[270px_1fr]">
+      {/* Level filter */}
+      <div className="flex flex-wrap gap-2">
+        {LEVELS.map((lvl) => (
+          <button
+            key={lvl.id}
+            type="button"
+            onClick={() => {
+              setLevelFilter(lvl.id);
+              const nextList =
+                lvl.id === "all"
+                  ? GRAMMAR_LESSONS
+                  : GRAMMAR_LESSONS.filter((l) => l.level === lvl.id);
+              if (nextList.length > 0) setSelectedId(nextList[0].id);
+            }}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              levelFilter === lvl.id
+                ? "bg-indigo-600 text-white"
+                : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
+            }`}
+          >
+            {lvl.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
         {/* Lesson list */}
-        <aside className="space-y-2">
-          {GRAMMAR_LESSONS.map((lesson) => {
+        <aside className="max-h-[70vh] space-y-2 overflow-y-auto pr-1">
+          {filteredLessons.map((lesson) => {
             const active = lesson.id === activeLesson.id;
             const completed = doneIds.includes(lesson.id);
 
@@ -65,7 +104,10 @@ export default function GrammarPage() {
                   </p>
                 </div>
                 {completed && (
-                  <span className="mt-0.5 shrink-0 text-sm text-emerald-600" title="Đã học xong">
+                  <span
+                    className="mt-0.5 shrink-0 text-sm text-emerald-600"
+                    title="Đã học xong"
+                  >
                     ✓
                   </span>
                 )}
@@ -100,12 +142,10 @@ export default function GrammarPage() {
             </button>
           </div>
 
-          {/* Summary */}
           <p className="rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
             {activeLesson.summary}
           </p>
 
-          {/* Formulas */}
           <div className="space-y-3">
             <h3 className="text-base font-bold text-slate-900">
               Công thức & Ví dụ
@@ -145,7 +185,6 @@ export default function GrammarPage() {
             </div>
           </div>
 
-          {/* Common mistakes */}
           <div className="space-y-3">
             <h3 className="text-base font-bold text-slate-900">
               Lỗi người mới hay gặp
@@ -170,7 +209,6 @@ export default function GrammarPage() {
             </div>
           </div>
 
-          {/* Tips */}
           <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
             <h3 className="text-sm font-bold text-amber-900">💡 Mẹo nhớ nhanh</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-900/90">

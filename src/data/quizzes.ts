@@ -11,7 +11,7 @@ export interface QuizSet {
   title: string;
   description: string;
   category: "Từ vựng" | "Ngữ pháp";
-  level: "A1" | "A2";
+  level: "A1" | "A2" | "B1";
   questions: QuizQuestion[];
 }
 
@@ -497,6 +497,169 @@ export const QUIZ_SETS: QuizSet[] = [
         options: ["go", "went", "gone", "going"],
         correctIndex: 1,
         explanation: 'Có "last summer" → Quá khứ đơn. Quá khứ của "go" là "went".',
+      },
+    ],
+  },
+  {
+    id: "grammar-b1-perfect-gerund",
+    title: "Ngữ pháp 5 (B1): Hiện tại hoàn thành & V-ing / To-V",
+    description: "10 câu thực hành have/has + V3, phân biệt for/since và V-ing vs To-V.",
+    category: "Ngữ pháp",
+    level: "B1",
+    questions: [
+      {
+        id: "g5q1",
+        question: "I have lived in Hanoi _____ five years.",
+        options: ["since", "for", "in", "from"],
+        correctIndex: 1,
+        explanation: '"Five years" là khoảng thời gian → dùng "for" (còn "since" đi với mốc thời gian).',
+      },
+      {
+        id: "g5q2",
+        question: "She has worked at this company _____ 2022.",
+        options: ["for", "since", "ago", "during"],
+        correctIndex: 1,
+        explanation: '"2022" là mốc thời gian cụ thể → dùng "since".',
+      },
+      {
+        id: "g5q3",
+        question: "Have you ever _____ sushi in Japan?",
+        options: ["eat", "ate", "eaten", "eating"],
+        correctIndex: 2,
+        explanation: 'Thì Hiện tại hoàn thành dùng cột 3 (V3): eat → ate → eaten.',
+      },
+      {
+        id: "g5q4",
+        question: "I _____ him at the coffee shop yesterday.",
+        options: ["have seen", "saw", "see", "seen"],
+        correctIndex: 1,
+        explanation: 'Có mốc thời gian đã chấm dứt "yesterday" → dùng Quá khứ đơn ("saw"), không dùng Hiện tại hoàn thành.',
+      },
+      {
+        id: "g5q5",
+        question: "I really enjoy _____ English podcasts in the morning.",
+        options: ["listen", "to listen", "listening", "listened"],
+        correctIndex: 2,
+        explanation: 'Động từ "enjoy" luôn đi kèm V-ing → "enjoy listening".',
+      },
+      {
+        id: "g5q6",
+        question: "He decided _____ English seriously this year.",
+        options: ["learn", "to learn", "learning", "learned"],
+        correctIndex: 1,
+        explanation: 'Động từ "decide" luôn đi kèm To-V → "decided to learn".',
+      },
+      {
+        id: "g5q7",
+        question: "Thank you for _____ me with this project.",
+        options: ["help", "to help", "helping", "helped"],
+        correctIndex: 2,
+        explanation: 'Sau giới từ ("for", "in", "about"...) động từ luôn chia dạng V-ing.',
+      },
+      {
+        id: "g5q8",
+        question: "She has not _____ her homework yet.",
+        options: ["finish", "finishes", "finishing", "finished"],
+        correctIndex: 3,
+        explanation: 'Sau "has not" cần phân từ 2 (V-ed) → "finished".',
+      },
+      {
+        id: "g5q9",
+        question: "I was cooking dinner when my friend _____.",
+        options: ["call", "called", "was calling", "calls"],
+        correctIndex: 1,
+        explanation: 'Hành động đang diễn ra (was cooking) thì hành động ngắn xen vào dùng Quá khứ đơn ("called").',
+      },
+      {
+        id: "g5q10",
+        question: "She is interested in _____ new languages.",
+        options: ["study", "to study", "studying", "studied"],
+        correctIndex: 2,
+        explanation: 'Cụm "be interested in + V-ing" (sau giới từ "in" luôn dùng V-ing).',
+      },
+    ],
+  },
+  {
+    id: "grammar-b1-cond-passive-rel",
+    title: "Ngữ pháp 6 (B1): Điều kiện, Bị động & Nối câu",
+    description: "10 câu tổng hợp câu điều kiện If, câu bị động, đại từ quan hệ và từ nối.",
+    category: "Ngữ pháp",
+    level: "B1",
+    questions: [
+      {
+        id: "g6q1",
+        question: "If it _____ tomorrow, we will stay at home.",
+        options: ["rain", "rains", "will rain", "rained"],
+        correctIndex: 1,
+        explanation: 'Câu điều kiện loại 1: mệnh đề "If" chia Hiện tại đơn ("rains"), không dùng "will".',
+      },
+      {
+        id: "g6q2",
+        question: "If I _____ you, I would practice speaking every day.",
+        options: ["am", "was", "were", "will be"],
+        correctIndex: 2,
+        explanation: 'Câu điều kiện loại 2 (giả định trái hiện tại) dùng "were" cho mọi chủ ngữ ("If I were you").',
+      },
+      {
+        id: "g6q3",
+        question: "English _____ in many countries around the world.",
+        options: ["speaks", "is spoken", "spoke", "is speaking"],
+        correctIndex: 1,
+        explanation: 'Câu bị động Hiện tại đơn: be + V3 ("is spoken" = được nói).',
+      },
+      {
+        id: "g6q4",
+        question: "This bridge _____ in 2015.",
+        options: ["built", "was built", "is built", "builds"],
+        correctIndex: 1,
+        explanation: 'Cây cầu "được xây dựng" vào năm 2015 → Bị động Quá khứ đơn: "was built".',
+      },
+      {
+        id: "g6q5",
+        question: "The teacher _____ taught us yesterday is very patient.",
+        options: ["which", "who", "where", "what"],
+        correctIndex: 1,
+        explanation: '"The teacher" là người → dùng đại từ quan hệ "who" (hoặc "that").',
+      },
+      {
+        id: "g6q6",
+        question: "The book _____ I bought last week is very useful.",
+        options: ["who", "which", "where", "whom"],
+        correctIndex: 1,
+        explanation: '"The book" là vật → dùng đại từ quan hệ "which" (hoặc "that").',
+      },
+      {
+        id: "g6q7",
+        question: "Câu nào sau đây viết ĐÚNG ngữ pháp?",
+        options: [
+          "Although it rained, but we went out.",
+          "Although it rained, we still went out.",
+          "Because it rained, so we stayed home.",
+          "Although of the rain, we went out.",
+        ],
+        correctIndex: 1,
+        explanation: 'Không dùng đồng thời cả "Although" và "but" (hoặc "Because" và "so") trong cùng 1 câu.',
+      },
+      {
+        id: "g6q8",
+        question: "The final report will _____ before Friday.",
+        options: ["send", "sent", "be sent", "being sent"],
+        correctIndex: 2,
+        explanation: 'Bị động với "will": will + be + V3 → "will be sent".',
+      },
+      {
+        id: "g6q9",
+        question: "This is the coffee shop _____ we first met.",
+        options: ["which", "who", "where", "when"],
+        correctIndex: 2,
+        explanation: '"The coffee shop" là nơi chốn (ở đó chúng tôi gặp nhau) → dùng trạng từ quan hệ "where".',
+      },
+      {
+        id: "g6q10",
+        question: "If I had more free time, I _____ a new skill.",
+        options: ["learn", "will learn", "would learn", "learned"],
+        correctIndex: 2,
+        explanation: 'Câu điều kiện loại 2: If + Quá khứ đơn ("had"), S + would + V ("would learn").',
       },
     ],
   },

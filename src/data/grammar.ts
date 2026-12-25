@@ -11,12 +11,14 @@ export interface GrammarMistake {
   note: string;
 }
 
+export type CefrLevel = "A0" | "A1" | "A2" | "B1";
+
 export interface GrammarLesson {
   id: string;
   order: number;
   title: string;
   subtitle: string;
-  level: "A1" | "A2";
+  level: CefrLevel;
   summary: string;
   formulas: GrammarFormula[];
   commonMistakes: GrammarMistake[];
@@ -24,9 +26,102 @@ export interface GrammarLesson {
 }
 
 export const GRAMMAR_LESSONS: GrammarLesson[] = [
+  // ================= A0: MẤT GỐC =================
+  {
+    id: "parts-of-speech-svo",
+    order: 1,
+    title: "Từ loại & Cấu trúc câu cơ bản (S + V + O)",
+    subtitle: "Hiểu bản chất Danh – Động – Tính – Trạng từ và cách ghép câu đúng trật tự",
+    level: "A0",
+    summary:
+      "Mọi câu tiếng Anh cơ bản đều xoay quanh khung S (Chủ ngữ) + V (Động từ) + O (Tân ngữ). Biết phân biệt 4 từ loại chính (Danh từ, Động từ, Tính từ, Trạng từ) giúp bạn ghép câu tự nhiên thay vì dịch từng từ tiếng Việt.",
+    formulas: [
+      {
+        label: "Khung câu chuẩn",
+        formula: "Chủ ngữ (S) + Động từ (V) + Tân ngữ (O)",
+        exampleEn: "I learn English every day.",
+        exampleVi: "Tôi học tiếng Anh mỗi ngày.",
+      },
+      {
+        label: "Vị trí Tính từ (Adj)",
+        formula: "Tính từ đứng TRƯỚC Danh từ (ngược tiếng Việt!) hoặc SAU To Be",
+        exampleEn: "She has a new blue laptop.",
+        exampleVi: "Cô ấy có một chiếc laptop màu xanh mới.",
+      },
+      {
+        label: "Vị trí Trạng từ (Adv)",
+        formula: "Bổ nghĩa cho Động từ (thường có đuôi -ly)",
+        exampleEn: "He speaks English clearly.",
+        exampleVi: "Anh ấy nói tiếng Anh một cách rõ ràng.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "This is a car red.",
+        right: "This is a red car.",
+        note: "Tiếng Anh đặt tính từ ('red') đứng TRƯỚC danh từ ('car').",
+      },
+      {
+        wrong: "She speaks English very good.",
+        right: "She speaks English very well.",
+        note: "Bổ nghĩa cho động từ 'speaks' phải dùng trạng từ 'well', không dùng tính từ 'good'.",
+      },
+    ],
+    tips: [
+      "Danh từ (Noun): người/vật (book, teacher) | Động từ (Verb): hành động (read, work).",
+      "Tính từ (Adj): miêu tả danh từ (easy, big) | Trạng từ (Adv): miêu tả cách làm (quickly, easily).",
+    ],
+  },
+  {
+    id: "numbers-dates-time",
+    order: 2,
+    title: "Số đếm, Thứ ngày tháng & Cách đọc giờ",
+    subtitle: "Nắm chắc số thứ tự, cách nói ngày sinh, hẹn lịch và hỏi giờ",
+    level: "A0",
+    summary:
+      "Để giao tiếp cơ bản khi hẹn lịch họp, hỏi giá hay đặt vé, bạn cần phân biệt số đếm (one, two, three) với số thứ tự (first, second, third) dùng cho ngày tháng, cùng 2 cách nói giờ thông dụng.",
+    formulas: [
+      {
+        label: "Hỏi & nói giờ (Cách đơn giản nhất)",
+        formula: "It is + Giờ + Phút (hoặc o'clock với giờ tròn)",
+        exampleEn: "It is seven thirty. / It is nine o'clock.",
+        exampleVi: "Bây giờ là 7 giờ 30. / Bây giờ là 9 giờ đúng.",
+      },
+      {
+        label: "Nói giờ kém / giờ hơn",
+        formula: "Phút + past (hơn) / to (kém) + Giờ",
+        exampleEn: "It is a quarter past eight. (8:15)",
+        exampleVi: "Bây giờ là 8 giờ 15 phút.",
+      },
+      {
+        label: "Thứ & Ngày tháng",
+        formula: "on + Thứ / Ngày | in + Tháng / Năm",
+        exampleEn: "Today is Friday, December twenty-fifth.",
+        exampleVi: "Hôm nay là thứ Sáu, ngày 25 tháng 12.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "My birthday is on May five.",
+        right: "My birthday is on May fifth (5th).",
+        note: "Ngày trong tháng luôn đọc bằng số thứ tự (1st first, 2nd second, 3rd third, 5th fifth).",
+      },
+      {
+        wrong: "Now is 8 PM.",
+        right: "It is 8 PM now.",
+        note: "Khi nói giờ luôn dùng chủ ngữ giả 'It is...'.",
+      },
+    ],
+    tips: [
+      "AM: từ 0h đêm đến 11h59 trưa | PM: từ 12h trưa đến 11h59 đêm.",
+      "7 thứ trong tuần luôn viết hoa chữ cái đầu: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+    ],
+  },
+
+  // ================= A1: CƠ BẢN =================
   {
     id: "to-be",
-    order: 1,
+    order: 3,
     title: "Động từ To Be (am / is / are)",
     subtitle: "Nền tảng để giới thiệu bản thân, nghề nghiệp, cảm xúc và vị trí",
     level: "A1",
@@ -71,12 +166,12 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "pronouns",
-    order: 2,
+    order: 4,
     title: "Đại từ & Tính từ sở hữu",
     subtitle: "Phân biệt I / me / my, he / him / his để ghép câu không bị nhầm",
     level: "A1",
     summary:
-      "Trong tiếng Anh, đại từ đổi dạng tùy vị trí trong câu: đứng đầu câu làm chủ ngữ (I, you, he, she, we, they), đứng sau động từ/giới từ làm tân ngữ (me, you, him, her, us, them), và đứng trước danh từ để chỉ sở hữu (my, your, his, her, our, their).",
+      "Đại từ đổi dạng tùy vị trí trong câu: đứng đầu câu làm chủ ngữ (I, you, he, she, we, they), đứng sau động từ/giới từ làm tân ngữ (me, you, him, her, us, them), và đứng trước danh từ để chỉ sở hữu (my, your, his, her, our, their).",
     formulas: [
       {
         label: "Đại từ chủ ngữ",
@@ -116,7 +211,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "articles-nouns",
-    order: 3,
+    order: 5,
     title: "Mạo từ (a / an / the) & Danh từ số nhiều",
     subtitle: "Cách gọi đúng một vật bất kỳ, vật xác định và nhiều vật",
     level: "A1",
@@ -151,7 +246,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
       {
         wrong: "I have two childs.",
         right: "I have two children.",
-        note: "'child' là danh từ bất quy tắc: số nhiều là 'children' (tương tự: person → people, man → men).",
+        note: "'child' là danh từ bất quy tắc: số nhiều là 'children' (person → people, man → men).",
       },
     ],
     tips: [
@@ -161,7 +256,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "present-simple",
-    order: 4,
+    order: 6,
     title: "Thì Hiện Tại Đơn (Present Simple)",
     subtitle: "Diễn tả thói quen hằng ngày, sở thích và sự thật hiển nhiên",
     level: "A1",
@@ -206,7 +301,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "present-continuous",
-    order: 5,
+    order: 7,
     title: "Thì Hiện Tại Tiếp Diễn (Present Continuous)",
     subtitle: "Diễn tả hành động đang diễn ra ngay tại thời điểm nói",
     level: "A1",
@@ -251,7 +346,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "wh-questions",
-    order: 6,
+    order: 8,
     title: "Câu hỏi với từ để hỏi (Wh- Questions)",
     subtitle: "Đặt câu hỏi tự nhiên với What, Where, When, Why, Who, How",
     level: "A1",
@@ -296,7 +391,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "there-is-quantifiers",
-    order: 7,
+    order: 9,
     title: "There is / There are & Some / Any",
     subtitle: "Diễn tả sự tồn tại ('có cái gì đó ở đâu') và số lượng cơ bản",
     level: "A1",
@@ -341,7 +436,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "modal-verbs",
-    order: 8,
+    order: 10,
     title: "Động từ khuyết thiếu (Can / Should / Must)",
     subtitle: "Nói về khả năng, lời khuyên và điều bắt buộc",
     level: "A1",
@@ -384,9 +479,11 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
       "'Mustn't' nghĩa là CẤM làm, còn 'don't have to' nghĩa là không cần thiết phải làm.",
     ],
   },
+
+  // ================= A2: SƠ TRUNG CẤP =================
   {
     id: "prepositions-in-on-at",
-    order: 9,
+    order: 11,
     title: "Giới từ In / On / At",
     subtitle: "Quy tắc hình tam giác giúp nhớ nhanh thời gian & địa điểm",
     level: "A2",
@@ -431,7 +528,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "past-simple",
-    order: 10,
+    order: 12,
     title: "Thì Quá Khứ Đơn (Past Simple)",
     subtitle: "Kể lại sự việc đã xảy ra và kết thúc trong quá khứ",
     level: "A2",
@@ -475,8 +572,53 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
     ],
   },
   {
+    id: "past-continuous",
+    order: 13,
+    title: "Quá Khứ Tiếp Diễn (Past Continuous)",
+    subtitle: "Diễn tả hành động đang diễn ra tại 1 thời điểm trong quá khứ",
+    level: "A2",
+    summary:
+      "Dùng để kể một việc ĐANG xảy ra trong quá khứ (at 8 PM yesterday) hoặc một việc đang diễn ra (Past Continuous) thì việc khác xen vào (Past Simple) với 'when / while'.",
+    formulas: [
+      {
+        label: "Khẳng định (+)",
+        formula: "S + was / were + V-ing",
+        exampleEn: "I was studying English at 9 PM last night.",
+        exampleVi: "Lúc 9 giờ tối qua tôi đang học tiếng Anh.",
+      },
+      {
+        label: "Hành động xen vào (When / While)",
+        formula: "S + was/were + V-ing + when + S + V-ed/V2",
+        exampleEn: "I was cooking dinner when my friend called.",
+        exampleVi: "Tôi đang nấu bữa tối thì bạn tôi gọi điện.",
+      },
+      {
+        label: "Hai việc song song",
+        formula: "While + S + was/were + V-ing, S + was/were + V-ing",
+        exampleEn: "While I was reading, my sister was listening to music.",
+        exampleVi: "Trong lúc tôi đang đọc sách thì em gái tôi đang nghe nhạc.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "They was playing football at 5 PM.",
+        right: "They were playing football at 5 PM.",
+        note: "Chủ ngữ số nhiều 'They' luôn đi với 'were', không dùng 'was'.",
+      },
+      {
+        wrong: "I was sleep when you arrived.",
+        right: "I was sleeping when you arrived.",
+        note: "Quá khứ tiếp diễn luôn dùng V-ing ('was sleeping').",
+      },
+    ],
+    tips: [
+      "Hành động nền kéo dài → Past Continuous (was/were + V-ing); hành động ngắn cắt ngang → Past Simple.",
+      "I/He/She/It → was | You/We/They → were.",
+    ],
+  },
+  {
     id: "future-will-going-to",
-    order: 11,
+    order: 14,
     title: "Tương lai: Will vs Be Going To",
     subtitle: "Phân biệt quyết định tức thì và kế hoạch đã dự định trước",
     level: "A2",
@@ -521,7 +663,7 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   },
   {
     id: "comparatives-superlatives",
-    order: 12,
+    order: 15,
     title: "So sánh hơn & So sánh nhất",
     subtitle: "So sánh 2 sự vật (bigger / more expensive) và nhất trong nhóm",
     level: "A2",
@@ -562,6 +704,233 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
     tips: [
       "Tính từ kết thúc bằng '-y' (easy, happy, busy) đổi 'y' thành 'i' rồi thêm -er/-est: easier, happiest.",
       "So sánh nhất luôn có 'the' đứng trước (the biggest, the most expensive).",
+    ],
+  },
+
+  // ================= B1: TRUNG CẤP =================
+  {
+    id: "present-perfect",
+    order: 16,
+    title: "Thì Hiện Tại Hoàn Thành (Present Perfect)",
+    subtitle: "Nói về trải nghiệm, việc kéo dài tới hiện tại và kết quả vừa xảy ra",
+    level: "B1",
+    summary:
+      "Thì Hiện tại hoàn thành nối quá khứ với hiện tại: diễn tả trải nghiệm (ever/never), hành động bắt đầu từ quá khứ và vẫn tiếp diễn đến nay (for/since), hoặc việc vừa xảy ra còn ảnh hưởng tới hiện tại (just/already/yet).",
+    formulas: [
+      {
+        label: "Khẳng định (+)",
+        formula: "S + have / has + V3 / V-ed",
+        exampleEn: "I have lived in Hanoi for five years.",
+        exampleVi: "Tôi đã sống ở Hà Nội được năm năm rồi (và hiện vẫn sống ở đó).",
+      },
+      {
+        label: "Phủ định (-)",
+        formula: "S + haven't / hasn't + V3 / V-ed",
+        exampleEn: "She has not finished her report yet.",
+        exampleVi: "Cô ấy vẫn chưa hoàn thành báo cáo.",
+      },
+      {
+        label: "Câu hỏi trải nghiệm (?)",
+        formula: "Have / Has + S + ever + V3 / V-ed?",
+        exampleEn: "Have you ever visited Japan?",
+        exampleVi: "Bạn đã từng đến thăm Nhật Bản bao giờ chưa?",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "I have seen him yesterday.",
+        right: "I saw him yesterday.",
+        note: "Khi có mốc thời gian cụ thể đã kết thúc ('yesterday', 'in 2022'), phải dùng Quá khứ đơn, không dùng Hiện tại hoàn thành.",
+      },
+      {
+        wrong: "She has work here since 2021.",
+        right: "She has worked here since 2021.",
+        note: "Sau 'have/has' bắt buộc dùng phân từ 2 (V3 / V-ed).",
+      },
+    ],
+    tips: [
+      "FOR + khoảng thời gian (for 3 years, for 2 weeks) | SINCE + mốc thời gian (since 2020, since Monday).",
+      "Phân biệt nhanh: Quá khứ đơn = đã chấm dứt | Hiện tại hoàn thành = còn liên quan đến hiện tại.",
+    ],
+  },
+  {
+    id: "gerund-vs-infinitive",
+    order: 17,
+    title: "Danh động từ (V-ing) vs To-V",
+    subtitle: "Biết khi nào động từ theo sau là doing (enjoy doing) hay to do (want to do)",
+    level: "B1",
+    summary:
+      "Khi hai động từ đứng liền nhau, động từ thứ hai phải chia dạng V-ing hoặc To-V tùy thuộc vào động từ đứng trước (hoặc đứng sau giới từ thì luôn dùng V-ing).",
+    formulas: [
+      {
+        label: "Nhóm đi với V-ing",
+        formula: "enjoy / finish / avoid / keep / suggest / mind + V-ing",
+        exampleEn: "I enjoy listening to English podcasts.",
+        exampleVi: "Tôi thích nghe các podcast tiếng Anh.",
+      },
+      {
+        label: "Nhóm đi với To-V",
+        formula: "want / decide / plan / hope / promise / need + to + V",
+        exampleEn: "She decided to study abroad next year.",
+        exampleVi: "Cô ấy đã quyết định đi du học vào năm sau.",
+      },
+      {
+        label: "Sau giới từ luôn là V-ing",
+        formula: "in / on / at / of / about / before / after + V-ing",
+        exampleEn: "Thank you for helping me today.",
+        exampleVi: "Cảm ơn bạn vì đã giúp đỡ tôi hôm nay.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "I enjoy to read books.",
+        right: "I enjoy reading books.",
+        note: "Động từ 'enjoy' luôn đi với V-ing.",
+      },
+      {
+        wrong: "I am interested in learn English.",
+        right: "I am interested in learning English.",
+        note: "Sau giới từ ('in', 'for', 'about'...) động từ luôn phải thêm '-ing'.",
+      },
+    ],
+    tips: [
+      "Mẹo hay: 'stop doing' = dừng hẳn việc đó lại | 'stop to do' = dừng lại để làm việc khác.",
+      "V-ing cũng có thể đứng đầu câu làm chủ ngữ: 'Learning English is fun.'",
+    ],
+  },
+  {
+    id: "conditionals",
+    order: 18,
+    title: "Câu điều kiện (Loại 0, 1, 2)",
+    subtitle: "Diễn tả giả thiết 'Nếu... thì...' cho sự thật, tương lai và điều không có thật",
+    level: "B1",
+    summary:
+      "Câu điều kiện gồm 2 vế: vế điều kiện (If...) và vế kết quả. Loại 0 nói về sự thật hiển nhiên, Loại 1 nói về khả năng có thật ở tương lai, Loại 2 nói về giả định trái với hiện tại.",
+    formulas: [
+      {
+        label: "Loại 0 (Sự thật hiển nhiên)",
+        formula: "If + Hiện tại đơn, Hiện tại đơn",
+        exampleEn: "If you heat ice, it melts.",
+        exampleVi: "Nếu bạn đun nóng đá, nó sẽ tan chảy.",
+      },
+      {
+        label: "Loại 1 (Có thể xảy ra ở tương lai)",
+        formula: "If + Hiện tại đơn, S + will / can + V",
+        exampleEn: "If it rains tomorrow, we will stay at home.",
+        exampleVi: "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.",
+      },
+      {
+        label: "Loại 2 (Giả định không có thật ở hiện tại)",
+        formula: "If + Quá khứ đơn (were), S + would / could + V",
+        exampleEn: "If I had more free time, I would travel more.",
+        exampleVi: "Nếu tôi có nhiều thời gian rảnh hơn, tôi sẽ đi du lịch nhiều hơn.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "If it will rain tomorrow, I will stay home.",
+        right: "If it rains tomorrow, I will stay home.",
+        note: "Trong mệnh đề 'If' của câu điều kiện loại 1 KHÔNG dùng 'will', chỉ chia Hiện tại đơn.",
+      },
+      {
+        wrong: "If I am you, I would take that job.",
+        right: "If I were you, I would take that job.",
+        note: "Câu điều kiện loại 2 dùng 'were' cho mọi chủ ngữ ('If I were you...').",
+      },
+    ],
+    tips: [
+      "Khi mệnh đề 'If' đứng đầu câu thì có dấu phẩy (,) ngăn cách; nếu đặt 'If' ở giữa thì không cần dấu phẩy.",
+      "Unless = If ... not (trừ khi).",
+    ],
+  },
+  {
+    id: "passive-voice",
+    order: 19,
+    title: "Câu bị động (Passive Voice)",
+    subtitle: "Nhấn mạnh vào đối tượng chịu tác động — rất hay gặp trong đọc hiểu & công việc",
+    level: "B1",
+    summary:
+      "Dùng câu bị động khi bạn muốn nhấn mạnh vào hành động hoặc kết quả hơn là ai đã làm việc đó. Công thức cốt lõi ở mọi thì chỉ cần nhớ đúng 1 quy tắc: BE (chia theo thì) + V3/V-ed.",
+    formulas: [
+      {
+        label: "Bị động Hiện tại đơn",
+        formula: "S + am / is / are + V3 / V-ed",
+        exampleEn: "English is spoken all over the world.",
+        exampleVi: "Tiếng Anh được nói trên khắp thế giới.",
+      },
+      {
+        label: "Bị động Quá khứ đơn",
+        formula: "S + was / were + V3 / V-ed",
+        exampleEn: "This website was built with Next.js.",
+        exampleVi: "Trang web này được xây dựng bằng Next.js.",
+      },
+      {
+        label: "Bị động Tương lai / Modal",
+        formula: "S + will / can / must + be + V3 / V-ed",
+        exampleEn: "The report will be sent before Friday.",
+        exampleVi: "Báo cáo sẽ được gửi trước thứ Sáu.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "The email sent yesterday.",
+        right: "The email was sent yesterday.",
+        note: "Email không tự gửi được → phải dùng bị động 'was sent' (có 'be' + V3).",
+      },
+      {
+        wrong: "English is speak in many countries.",
+        right: "English is spoken in many countries.",
+        note: "Bị động luôn dùng cột 3 (V3: speak → spoken).",
+      },
+    ],
+    tips: [
+      "Nếu muốn nêu người thực hiện hành động, thêm 'by + tác nhân' ở cuối câu.",
+      "Nhớ công thức vàng: BỊ ĐỘNG = BE + V3/V-ed (chỉ đổi thì của chữ BE).",
+    ],
+  },
+  {
+    id: "relative-clauses-connectors",
+    order: 20,
+    title: "Mệnh đề quan hệ & Từ nối (Connectors)",
+    subtitle: "Ghép 2 câu đơn thành 1 câu mạch lạc với who, which, that, because, although",
+    level: "B1",
+    summary:
+      "Để nói và viết tiếng Anh tự nhiên như người bản xứ, bạn cần biết nối ý bằng đại từ quan hệ (who cho người, which cho vật, that cho cả hai, where cho nơi chốn) và từ nối chỉ nguyên nhân/tương phản.",
+    formulas: [
+      {
+        label: "Đại từ quan hệ (Who / Which / That)",
+        formula: "Danh từ + who (người) / which (vật) / that + mệnh đề bổ nghĩa",
+        exampleEn: "The teacher who taught us yesterday is very kind.",
+        exampleVi: "Cô giáo người đã dạy chúng tôi hôm qua rất tốt bụng.",
+      },
+      {
+        label: "Nguyên nhân – Kết quả",
+        formula: "because + mệnh đề | so + kết quả | because of + Danh từ",
+        exampleEn: "I stayed home because it was raining heavily.",
+        exampleVi: "Tôi đã ở nhà vì trời đang mưa rất to.",
+      },
+      {
+        label: "Tương phản (Mặc dù / Tuy nhiên)",
+        formula: "Although + mệnh đề, mệnh đề | Câu 1. However, Câu 2.",
+        exampleEn: "Although English was hard at first, I kept practicing.",
+        exampleVi: "Mặc dù tiếng Anh ban đầu khó, tôi vẫn tiếp tục luyện tập.",
+      },
+    ],
+    commonMistakes: [
+      {
+        wrong: "Although it rained, but we still went out.",
+        right: "Although it rained, we still went out.",
+        note: "Trong tiếng Anh KHÔNG dùng đồng thời cả 'Although' và 'but' trong cùng 1 câu.",
+      },
+      {
+        wrong: "The book who I bought is very useful.",
+        right: "The book which (that) I bought is very useful.",
+        note: "'The book' là vật → dùng 'which' hoặc 'that', không dùng 'who'.",
+      },
+    ],
+    tips: [
+      "Tương tự 'Although/but', cũng KHÔNG dùng đồng thời cả 'Because' và 'so' trong cùng 1 câu.",
+      "Dùng 'where' cho nơi chốn: 'This is the cafe where we first met.'",
     ],
   },
 ];
