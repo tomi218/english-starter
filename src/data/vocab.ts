@@ -1,3 +1,6 @@
+import { EXTRA_VOCAB_PART_1 } from "./vocab-extra-1";
+import { EXTRA_VOCAB_PART_2 } from "./vocab-extra-2";
+
 export interface VocabTopic {
   id: string;
   name: string;
@@ -75,6 +78,66 @@ export const VOCAB_TOPICS: VocabTopic[] = [
     id: "verbs",
     name: "Động từ cốt lõi",
     description: "Những động từ hành động xuất hiện nhiều nhất trong tiếng Anh.",
+    badge: "A1",
+  },
+  {
+    id: "home",
+    name: "Nhà cửa & Đồ vật",
+    description: "Các phòng trong nhà và đồ dùng sinh hoạt quen thuộc.",
+    badge: "A1",
+  },
+  {
+    id: "clothes",
+    name: "Quần áo & Phụ kiện",
+    description: "Trang phục mặc hằng ngày, thử đồ và màu sắc.",
+    badge: "A1",
+  },
+  {
+    id: "weather",
+    name: "Thời tiết & Thiên nhiên",
+    description: "Nói về nắng mưa, nhiệt độ và cảnh vật xung quanh.",
+    badge: "A1",
+  },
+  {
+    id: "tech",
+    name: "Công nghệ & Internet",
+    description: "Từ vựng máy tính, điện thoại, ứng dụng và mạng hằng ngày.",
+    badge: "A2",
+  },
+  {
+    id: "study",
+    name: "Học tập & Trường học",
+    description: "Từ vựng dùng khi học tiếng Anh, làm bài và thi cử.",
+    badge: "A1",
+  },
+  {
+    id: "hobbies",
+    name: "Sở thích & Giải trí",
+    description: "Âm nhạc, phim ảnh, thể thao và hoạt động cuối tuần.",
+    badge: "A1",
+  },
+  {
+    id: "cafe",
+    name: "Nhà hàng & Quán cà phê",
+    description: "Đặt bàn, gọi món, tính tiền và nhận xét đồ ăn.",
+    badge: "A2",
+  },
+  {
+    id: "city",
+    name: "Thành phố & Phương tiện",
+    description: "Đi lại hằng ngày, địa điểm công cộng và giao thông.",
+    badge: "A2",
+  },
+  {
+    id: "phrasal",
+    name: "Cụm động từ (Phrasal Verbs)",
+    description: "25 cụm động từ người bản xứ nói mỗi ngày (wake up, look for, give up...).",
+    badge: "A2",
+  },
+  {
+    id: "phrases",
+    name: "Mẫu câu giao tiếp phản xạ",
+    description: "25 câu nói trọn vẹn dùng ngay trong đời sống hằng ngày.",
     badge: "A1",
   },
 ];
@@ -1099,4 +1162,16 @@ export const VOCAB_ITEMS: VocabItem[] = [
     exampleEn: "Small daily steps help you achieve big goals.",
     exampleVi: "Những bước nhỏ mỗi ngày giúp bạn đạt được mục tiêu lớn.",
   },
+  ...[...EXTRA_VOCAB_PART_1, ...EXTRA_VOCAB_PART_2].map(
+    ([topicId, word, phonetic, partOfSpeech, meaning, exampleEn, exampleVi], idx): VocabItem => ({
+      id: `ex-${idx + 1}`,
+      topicId,
+      word,
+      phonetic,
+      partOfSpeech,
+      meaning,
+      exampleEn,
+      exampleVi,
+    })
+  ),
 ];

@@ -72,8 +72,8 @@ export default function HomePage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-indigo-100 sm:text-base">
           Đầy đủ từ bảng phiên âm IPA 44 âm, 54 động từ bất quy tắc, 20 bài ngữ
-          pháp chuẩn CEFR, 100 từ vựng flashcard + nghe gõ từ đến 80 câu trắc
-          nghiệm giải thích chi tiết bằng tiếng Việt.
+          pháp chuẩn CEFR, {totalVocab} từ vựng &amp; mẫu câu giao tiếp hằng ngày
+          cùng chế độ luyện tập kiểu Duolingo (Ghép câu, Nối cặp, Nghe chọn, Streak &amp; XP).
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
