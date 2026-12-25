@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import SyncButton from "@/components/SyncButton";
 
 const NAV_ITEMS = [
   { href: "/", label: "Lộ trình", shortLabel: "Lộ trình", icon: "🏠" },
@@ -56,9 +57,9 @@ export default function Navbar() {
             })}
           </nav>
 
-          <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 md:hidden">
-            A0 → B1
-          </span>
+          <div className="flex items-center gap-2">
+            <SyncButton />
+          </div>
         </div>
       </header>
 

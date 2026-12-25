@@ -11,6 +11,7 @@ import {
   playWrongSound,
   recordUnitCompletion,
 } from "@/lib/game";
+import { pushCurrentProgress } from "@/lib/supabaseSync";
 import { speakEnglish } from "@/lib/speech";
 import { getBestQuizScores, saveBestQuizScore } from "@/lib/storage";
 
@@ -157,7 +158,9 @@ export default function QuizPage() {
   const [stepIdx, setStepIdx] = useState(0);
   const [hearts, setHearts] = useState(5);
   const [correctCount, setCorrectCount] = useState(0);
-  const [feedback, setFeedback] = useState<null | { ok: boolean; answerText: string }>(null);
+  const [feedback, setFeedback] = useState<
+    null | { ok: boolean; answerText: string; detailText?: string; speakText?: string }
+  >(null);
   const [duoFinished, setDuoFinished] = useState(false);
 
   // Word bank state
@@ -216,7 +219,7 @@ export default function QuizPage() {
   const handleCheckAnswer = () => {
     if (!currentChallenge || feedback) return;
 
-    if (currentChallenge.type === "listen" || currentChallenge.type === "choice") {
+    if (currentChallenge.type === "listen") {
       if (!pickedOption) return;
       const ok = pickedOption === currentChallenge.correctAnswer;
       if (ok) {
@@ -226,7 +229,27 @@ export default function QuizPage() {
         playWrongSound();
         setHearts((h) => Math.max(0, h - 1));
       }
-      setFeedback({ ok, answerText: currentChallenge.correctAnswer });
+      setFeedback({
+        ok,
+        answerText: `${currentChallenge.word} ${currentChallenge.phonetic} — ${currentChallenge.correctAnswer}`,
+        detailText: currentChallenge.exampleEn,
+        speakText: currentChallenge.word,
+      });
+    } else if (currentChallenge.type === "choice") {
+      if (!pickedOption) return;
+      const ok = pickedOption === currentChallenge.correctAnswer;
+      if (ok) {
+        playCorrectSound();
+        setCorrectCount((c) => c + 1);
+      } else {
+        playWrongSound();
+        setHearts((h) => Math.max(0, h - 1));
+      }
+      setFeedback({
+        ok,
+        answerText: `${currentChallenge.correctAnswer} ${currentChallenge.phonetic} — ${currentChallenge.promptVi}`,
+        speakText: currentChallenge.correctAnswer,
+      });
     } else if (currentChallenge.type === "wordbank") {
       if (selectedTokens.length === 0) return;
       const userSent = selectedTokens.map((t) => t.text).join(" ").toLowerCase();
@@ -240,7 +263,11 @@ export default function QuizPage() {
         playWrongSound();
         setHearts((h) => Math.max(0, h - 1));
       }
-      setFeedback({ ok, answerText: currentChallenge.correctSentence });
+      setFeedback({
+        ok,
+        answerText: currentChallenge.correctSentence,
+        speakText: currentChallenge.correctSentence,
+      });
     }
   };
 
@@ -272,6 +299,7 @@ export default function QuizPage() {
       if (hearts > 0) {
         playWinSound();
         setDuoState(recordUnitCompletion(activeTopic.id, earnedXp));
+        pushCurrentProgress().catch(() => {});
       }
       setDuoFinished(true);
     } else {
@@ -303,6 +331,7 @@ export default function QuizPage() {
     if (!activeQuiz) return;
     if (questionIndex + 1 >= activeQuiz.questions.length) {
       setBestScores(saveBestQuizScore(activeQuiz.id, score));
+      pushCurrentProgress().catch(() => {});
       playWinSound();
       setIsFinished(true);
     } else {
@@ -605,17 +634,35 @@ export default function QuizPage() {
           <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
             {feedback ? (
               <>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <p
+                      className={`text-sm font-extrabold ${
+                        feedback.ok ? "text-emerald-800" : "text-rose-800"
+                      }`}
+                    >
+                      {feedback.ok ? "🎉 Chính xác! +10 XP" : "✗ Chưa đúng rồi!"}
+                    </p>
+                    {feedback.speakText && (
+                      <button
+                        type="button"
+                        onClick={() => speakEnglish(feedback.speakText!)}
+                        className="rounded-lg bg-white/80 px-2 py-0.5 text-xs font-bold text-indigo-700 ring-1 ring-slate-200 hover:bg-white"
+                      >
+                        🔊 Nghe lại
+                      </button>
+                    )}
+                  </div>
                   <p
-                    className={`text-sm font-extrabold ${
-                      feedback.ok ? "text-emerald-800" : "text-rose-800"
+                    className={`mt-0.5 text-xs font-bold ${
+                      feedback.ok ? "text-emerald-900" : "text-rose-800"
                     }`}
                   >
-                    {feedback.ok ? "🎉 Chính xác! +10 XP" : "✗ Chưa đúng rồi!"}
+                    Đáp án: {feedback.answerText}
                   </p>
-                  {!feedback.ok && (
-                    <p className="truncate text-xs font-semibold text-rose-700">
-                      Đáp án đúng: {feedback.answerText}
+                  {feedback.detailText && (
+                    <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                      VD: “{feedback.detailText}”
                     </p>
                   )}
                 </div>

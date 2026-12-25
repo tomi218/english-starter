@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { VOCAB_ITEMS, VOCAB_TOPICS } from "@/data/vocab";
 import { Accent, isSpeechSupported, speakEnglish } from "@/lib/speech";
 import { getMasteredVocabIds, toggleMasteredVocabId } from "@/lib/storage";
+import { pushCurrentProgress } from "@/lib/supabaseSync";
 
 export default function VocabPage() {
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
@@ -86,6 +87,7 @@ export default function VocabPage() {
   const handleToggleMastered = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     setMasteredIds(toggleMasteredVocabId(id));
+    pushCurrentProgress().catch(() => {});
   };
 
   const handleCheckDictation = (e: React.FormEvent) => {

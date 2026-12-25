@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CefrLevel, GRAMMAR_LESSONS } from "@/data/grammar";
 import { speakEnglish } from "@/lib/speech";
 import { getDoneGrammarIds, toggleDoneGrammarId } from "@/lib/storage";
+import { pushCurrentProgress } from "@/lib/supabaseSync";
 
 const LEVELS: { id: "all" | CefrLevel; label: string }[] = [
   { id: "all", label: "Tất cả (20 bài)" },
@@ -34,6 +35,7 @@ export default function GrammarPage() {
 
   const handleToggleDone = () => {
     setDoneIds(toggleDoneGrammarId(activeLesson.id));
+    pushCurrentProgress().catch(() => {});
   };
 
   return (
