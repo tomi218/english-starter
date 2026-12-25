@@ -72,9 +72,28 @@ export default function GrammarPage() {
         ))}
       </div>
 
+      {/* Mobile lesson selector dropdown (saves scrolling past 20 lessons on phones) */}
+      <div className="space-y-2 lg:hidden">
+        <label htmlFor="mobLessonSelect" className="block text-xs font-semibold text-slate-500">
+          Chọn nhanh bài ngữ pháp ({filteredLessons.length} bài):
+        </label>
+        <select
+          id="mobLessonSelect"
+          value={activeLesson.id}
+          onChange={(e) => setSelectedId(e.target.value)}
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500"
+        >
+          {filteredLessons.map((lesson) => (
+            <option key={lesson.id} value={lesson.id}>
+              {doneIds.includes(lesson.id) ? "✓ " : ""}Bài {lesson.order} ({lesson.level}): {lesson.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
-        {/* Lesson list */}
-        <aside className="max-h-[70vh] space-y-2 overflow-y-auto pr-1">
+        {/* Lesson list (desktop sidebar) */}
+        <aside className="hidden max-h-[70vh] space-y-2 overflow-y-auto pr-1 lg:block">
           {filteredLessons.map((lesson) => {
             const active = lesson.id === activeLesson.id;
             const completed = doneIds.includes(lesson.id);

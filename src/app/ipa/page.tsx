@@ -140,7 +140,7 @@ export default function IpaPage() {
 
           <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
             {/* IPA Grid */}
-            <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6">
+            <div className="order-2 grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-2.5 lg:order-1">
               {filteredSounds.map((sound) => {
                 const isSelected = sound.symbol === selectedSound.symbol;
                 const badgeColor =
@@ -175,8 +175,8 @@ export default function IpaPage() {
               })}
             </div>
 
-            {/* Selected sound detail */}
-            <div className="h-fit rounded-3xl border border-slate-200 bg-white p-6 shadow-xs lg:sticky lg:top-24">
+            {/* Selected sound detail (shown FIRST on mobile so tapping any sound updates right above!) */}
+            <div className="order-1 h-fit rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 lg:sticky lg:top-24 lg:order-2">
               <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
                 {selectedSound.subGroup}
               </span>

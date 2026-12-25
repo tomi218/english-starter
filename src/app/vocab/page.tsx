@@ -210,12 +210,12 @@ export default function VocabPage() {
         </div>
       )}
 
-      {/* Topic filters */}
-      <div className="flex flex-wrap gap-2">
+      {/* Topic filters (horizontal swipe strip on mobile, wrap on desktop) */}
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         <button
           type="button"
           onClick={() => handleSelectTopic("all")}
-          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
             selectedTopic === "all"
               ? "bg-indigo-600 text-white"
               : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
@@ -230,7 +230,7 @@ export default function VocabPage() {
               key={topic.id}
               type="button"
               onClick={() => handleSelectTopic(topic.id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 selectedTopic === topic.id
                   ? "bg-indigo-600 text-white"
                   : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
